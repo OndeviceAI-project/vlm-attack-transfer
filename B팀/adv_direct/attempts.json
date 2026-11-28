@@ -1,0 +1,259 @@
+{
+ "environment": {
+  "settings_version": "v2",
+  "code_commit": "205bd72af75ebfccd9407ec983ff01bcde04ff44",
+  "model_id": "Qwen/Qwen2-VL-2B-Instruct",
+  "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+  "eos_token_ids": [
+   151645,
+   151643
+  ],
+  "dtype": "bfloat16",
+  "attn_implementation": "sdpa",
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "cuda": "12.8",
+  "packages": {
+   "python": "3.12.3",
+   "torch": "2.11.0+cu128",
+   "transformers": "5.19.0",
+   "bitsandbytes": "0.50.0",
+   "pillow": "13.0.0",
+   "numpy": "2.5.4"
+  },
+  "determinism": {
+   "seed": 2026,
+   "use_deterministic_algorithms": true,
+   "warn_only": false,
+   "CUBLAS_WORKSPACE_CONFIG": ":4096:8",
+   "cudnn_benchmark": false
+  }
+ },
+ "cases": {
+  "rtn-V-4": {
+   "case": "rtn-V-4",
+   "method": "rtn",
+   "targets": "V",
+   "bits": 4,
+   "census": {
+    "V": [
+     128,
+     128
+    ],
+    "C": [
+     0,
+     2
+    ],
+    "L": [
+     0,
+     196
+    ],
+    "H": [
+     0,
+     1
+    ]
+   },
+   "weight_change_pct": {
+    "V": 9.2746
+   }
+  },
+  "rtn-V-3": {
+   "case": "rtn-V-3",
+   "method": "rtn",
+   "targets": "V",
+   "bits": 3,
+   "census": {
+    "V": [
+     128,
+     128
+    ],
+    "C": [
+     0,
+     2
+    ],
+    "L": [
+     0,
+     196
+    ],
+    "H": [
+     0,
+     1
+    ]
+   },
+   "weight_change_pct": {
+    "V": 19.876
+   }
+  },
+  "rand-V-3": {
+   "case": "rand-V-3",
+   "method": "rand",
+   "targets": "V",
+   "bits": 3,
+   "census": {
+    "V": [
+     128,
+     128
+    ],
+    "C": [
+     0,
+     2
+    ],
+    "L": [
+     0,
+     196
+    ],
+    "H": [
+     0,
+     1
+    ]
+   },
+   "weight_change_pct": {
+    "V": 19.8759
+   }
+  },
+  "bnb-V-4": {
+   "case": "bnb-V-4",
+   "method": "bnb",
+   "targets": "V",
+   "bits": 4,
+   "census": {
+    "V": [
+     128,
+     128
+    ],
+    "C": [
+     0,
+     2
+    ],
+    "L": [
+     0,
+     196
+    ],
+    "H": [
+     0,
+     1
+    ]
+   },
+   "weight_change_pct": {
+    "V": 9.3675
+   }
+  }
+ },
+ "inputs": {
+  "split": "cand",
+  "clean_sha256": {
+   "000000000872": "b202af5e8adec6b127a71c5c0b76d2df8893c0d81a2abc52a44f946a423a25cc",
+   "000000000885": "51c8f87e5e336d4822f28a1aab46238af87e4f1600a4714dba8d240b6a8a6e27",
+   "000000001000": "77b32aca904c9d03fbedd1a999ebd7f4adb31be33e93208e623afbcde4e6ccc2",
+   "000000001268": "aa91a605abc07bd8c0dc4777d25aa4abe6b4d37f5a5a92f25f6b18839be7eb10",
+   "000000001296": "450684e984c066456c86b8f9a5a232bbc4bf280373c04324790736e0987d083d",
+   "000000001353": "a55205634fce7d82102c2959008171d073fdd71fec738b2165c74e0780220e49",
+   "000000001490": "10ef99869aa663aa65411a63bac284f5daecaa762c978b9b2b31003e59881c82",
+   "000000001503": "17e63e24b08776f05b1078d33cf13b0be6b31c039276fd8e5c50f7a3daf75232",
+   "000000001532": "8c36bc77aaa9ecb617c293e9b35eb3c6a8e8ca46e95e99501ca2029040c6cee3",
+   "000000001584": "b07a43d6ed14e416d4c71da11a76e5234fb2f4a092e1df345cf81b9853046d6f",
+   "000000001675": "509bc868ee0bf0f7feaeb8f8c85a0b41120ebe0dd73c5949b11543d2d005d7e2",
+   "000000001761": "706675f6d004435dd8404fb121455c02a75aa76686425d456aaab1710581aa84",
+   "000000001993": "0dfb453ade30fd1d611f21955baa0f5ac92d80ed753d69aeb265cb1c3b9f9d7d",
+   "000000002006": "f61356ee0bf982efb414a88ac5403e5c47ab3d7200a20d7358189e1ed43390fe",
+   "000000002149": "5daa689e25ca45dc51ab56470fb53c6666446f4e2cde5cb7439688ed87cd9f5b",
+   "000000002157": "f41e401c756bea53229183526a30a64be077aa367e9e42270ea1c4121ff959e9",
+   "000000002261": "3a8b12acdaf8591258d6b62237fe685b4a00dfd039b814bde0961cda11a20980",
+   "000000002299": "acba43e739433af39a05b531876e8719515239f54b7bec9c572fa6e5630cddad",
+   "000000002431": "c15fe1539da1121474efda0a28be091ccdbc4d824ae0b3a703901f0b23b88f21",
+   "000000002587": "fb7c41d9e130bf43fe9f00d7286d5dce175152b6a98a26507248ae84fc22050d",
+   "000000002685": "b8d408a78d03b2d9030f45a9b6cd9210897e97ff44a5dba1bdab10ba1bccaaed",
+   "000000002923": "82224164c8122835c2ec8fb47551c8163d997e6a4ca977f155f3920add27be9f",
+   "000000003156": "9ba3b40beecabbb39c441c1e7961764eca6f1c296b9b1c689f4757eee2b68740",
+   "000000003501": "e9eca3365f1dccff6b3b38f20b6159e649d303cd5d553de5bac9927d529af86b",
+   "000000003553": "dfbfb2f515766aaf520ddf2a55f35ee494c16143f43f74b6364b40ac5a6028a2",
+   "000000003661": "ee3311fafe849d85e2d6d07883bc2e23494df4abef92f363692c9aaf3f2bf1aa",
+   "000000003845": "76a346b2efe444065da8710557520863dabb63d1fc55cf548e8f57bc8c39a654",
+   "000000003934": "7ea98a590ac537e196ae8187c5879251fd82aff05bf2e4a809b230d74b015860",
+   "000000004134": "31e62a2cfe005ff31eb6e52253889543f48f6f40fca59fefd5320c6b25e3314a",
+   "000000004395": "85ef7d204aeed15fbf2fb84933098c14838020be1c4577149b554d2eb36fb7ef"
+  }
+ },
+ "csv": {
+  "rows": 133,
+  "sha256": "afd4ca5d1002b291ae97ba5405b5f41e7ba67d7a7b9a2a06a209af6ba0750a44"
+ },
+ "runs": [
+  {
+   "run": 1,
+   "first_row": 1,
+   "rows_added": 133,
+   "code_commit": "205bd72af75ebfccd9407ec983ff01bcde04ff44"
+  }
+ ],
+ "config": {
+  "settings": {
+   "SETTINGS_VERSION": "v2",
+   "SEED": 2026,
+   "DTYPE": "bfloat16",
+   "ATTN_IMPLEMENTATION": "sdpa",
+   "PROMPT": "Describe this image in one sentence.",
+   "GEN_KWARGS": {
+    "do_sample": false,
+    "num_beams": 1,
+    "max_new_tokens": 512,
+    "repetition_penalty": 1.0,
+    "temperature": null,
+    "top_p": null,
+    "top_k": null
+   },
+   "EPS": 8,
+   "STEP": 1,
+   "ATTACK_ITERS": 500,
+   "TARGET_LEN": 128,
+   "REFRESH": 20,
+   "W_UNC": 0.05,
+   "W_DIV": 0.0,
+   "ATTACK_MAX_TRIES": 2,
+   "ATTACK_SEED": 2026,
+   "QUANT_GROUP": 64,
+   "RAND_SEED": 2026
+  },
+  "source_cases": [
+   "rtn-V-4",
+   "rtn-V-3",
+   "rand-V-3",
+   "bnb-V-4"
+  ],
+  "model": {
+   "model_id": "Qwen/Qwen2-VL-2B-Instruct",
+   "revision": "895c3a49bc3fa70a340399125c650a463535e71c",
+   "img_size": 448,
+   "processor_kwargs": {
+    "min_pixels": 200704,
+    "max_pixels": 200704
+   },
+   "attack_dtype": "bfloat16",
+   "eos_token_ids": [
+    151645,
+    151643
+   ],
+   "parts": {
+    "V": "model.visual.blocks",
+    "C": "model.visual.merger",
+    "L": "model.language_model",
+    "H": "lm_head"
+   },
+   "linear_count": {
+    "V": 128,
+    "C": 2,
+    "L": 196,
+    "H": 1
+   }
+  },
+  "code_sha256": {
+   "B팀/code/attack_qwen.py": "05d37ed5aff70290f856c920ed3710fdc427947749214aa5b2e3eb3d2009d999",
+   "B팀/code/runtime.py": "ce1454090a369c7cbda78e2df8ad66f586af3b9f39d3645aecd4992eaa8140b4",
+   "B팀/code/make_attack_set.py": "3bae68ca1079350d22d872b950fc7918248bba963f498ce9e43877d4ba6ed4ec",
+   "공통/cases.py": "3278a646ff3fc0dd2f871dd7188cb4bec3debe3536e91ee37e19ff6f5487b60a",
+   "공통/quant_rtn.py": "0fa52dbc3ff53378c0716919b1a7229bf460d0755dc7701c8c45197787f8be89",
+   "B팀/code/make_direct_set.py": "583fa74141ca5cae5921f5d1b9f8797a913f52755ef07b3767e640ef747fa5e7"
+  }
+ },
+ "pixel_gap_max": 0.0,
+ "note": "attempts.csv 한 줄 = (출발 경우, 사진)의 시도 한 번. 판정은 출발 경우 모델로 한다. runs의 first_row는 그 실행이 처음 쓴 줄 번호(머리줄 제외)"
+}

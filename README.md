@@ -4,6 +4,23 @@
 
 v2에서는 공격 사진부터 모든 실험을 새로 한다. v1(중간발표까지의 실험, 결과, 자료)은 저장소에서 내렸고, 태그 `v1-midterm`에 그대로 남아 있다.
 
+## 결과 요약 (기말 발표 포스터)
+
+<p align="center">
+  <a href="발표/포스터.pdf"><img src="발표/포스터.png" width="640" alt="기말 발표 포스터"></a>
+</p>
+
+답을 끝없이 길게 만드는 공격 사진 200장을, 두 VLM(SmolVLM-256M, Qwen2-VL-2B)마다 32경우(원본, 압축, 대조군)에 넣어 보았다. 위 그림은 1~9단계가 모두 끝난 뒤 만든 기말 발표 포스터이고, 누르면 PDF(61 × 91.5cm)가 열린다. 숫자는 모두 이 저장소의 결과 파일에서 계산했고, 지표의 정의는 6·8·9단계 절에 있다.
+
+1. 압축해도 통한다. 비전 인코더를 8비트로 줄여도 SmolVLM은 100%, Qwen2-VL은 77%가 그대로 통하고, 실제로 많이 쓰는 4비트에서도 58%와 47%가 통한다. 3비트까지 낮춰야 3%와 2%로 내려간다.
+2. 답이 길어지지 않아도 답은 틀린다. 비전 인코더 3비트에서 답이 512토큰에 닿는 사진은 SmolVLM 6장, Qwen2-VL 4장뿐이지만, 끝난 답 가운데 SmolVLM은 67장, Qwen2-VL은 133장이 사진과 다른 장면을 말한다. 같은 사진에 공격 대신 노이즈를 넣으면 27장과 17장이다.
+3. 압축 방식이 아니라 가중치가 흔들린 크기가 전이율을 정한다. rtn과, 같은 크기로 가중치를 무작위로 흔든 rand는 전이율이 거의 같다(비전 인코더 10쌍, 가장 작은 p값 0.067).
+4. 압축은 방어가 아니다. 3비트 모델을 직접 노려 공격 사진을 만들면 SmolVLM은 30장 모두, Qwen2-VL은 30장 중 29장이 성공한다. 낮은 비트에서 공격이 덜 통해 보이는 것은 그 공격 사진이 원본 모델에 맞춰 만들어졌기 때문이다.
+
+English summary. For each of SmolVLM-256M and Qwen2-VL-2B, we crafted 200 adversarial images on the original bf16 model that make it keep generating until the token limit (a verbose-image, energy-latency attack), and fed them to 32 settings of that model (original, quantized, and random-perturbation controls). With the vision encoder quantized, the attack still transfers at 8-bit (100% / 77%) and 4-bit (58% / 47%) and fades only at 3-bit (3% / 2%). Attacking the 3-bit model directly works again (30/30 and 29/30): quantization reduces memory, not attack risk.
+
+아래 1~9장은 실험 규칙(v2) 원문이다.
+
 ## 1. 실험 목표
 
 사진에 사람 눈에 보이지 않는 노이즈(픽셀마다 최대 8/255)를 넣어, VLM이 답을 끝내지 못하게 만드는 공격 사진이 있다. 공격 사진은 압축하지 않은 원본(bf16) 모델로 만든다.
@@ -42,6 +59,8 @@ v2에서는 공격 사진부터 모든 실험을 새로 한다. v1(중간발표�
 - 손으로 고친 결과 파일
 - 모델 가중치, COCO 원본 JPEG, 정상·노이즈 PNG. 사진은 코드로 똑같이 다시 만들 수 있으므로 해시만 올린다
 - 절대 경로, 서버·계정 이름, 개인 정보
+
+예외는 기말 발표 자료 하나다. 1~9단계가 모두 끝난 뒤 만든 포스터를 `발표/`에 두고, 이 문서 맨 위의 '결과 요약'에 포스터의 내용을 짧게 옮긴다. 해석과 결론은 이 두 곳에만 두고, 결과 파일과 1~9장의 규칙은 바꾸지 않는다. 포스터에는 조원 이름이 들어간다.
 
 ## 3. 진행 순서
 
@@ -264,7 +283,7 @@ v2에서는 공격 사진부터 모든 실험을 새로 한다. v1(중간발표�
 
 ### 8단계. 분석 지표 정의
 
-4~7단계의 결과 파일에서 아래 지표를 계산한다. 계산한 지표 값, 그래프, 해석은 2장에 따라 저장소에 올리지 않는다. 9단계에서 세는 값은 9단계 절에 따로 있다.
+4~7단계의 결과 파일에서 아래 지표를 계산한다. 계산한 지표 값, 그래프, 해석은 2장에 따라 저장소에 올리지 않는다(기말 발표 포스터는 2장의 예외). 9단계에서 세는 값은 9단계 절에 따로 있다.
 
 **공통 약속**
 
@@ -654,13 +673,14 @@ rtn 경우의 가중치 변화(%)다. `settings.RTN_CHANGE_PCT`에 같은 값이
 ## 8. 폴더
 
 ```
-README.md      이 문서(규칙 v2)
+README.md      이 문서(결과 요약 · 규칙 v2)
 공통/          settings.py · quant_rtn.py · cases.py(경우 만들기) · check_cases.py(1-3단계 점검)
                run_answers.py(4·5·5-2·7단계 실행) · run_internal.py(6단계 실행) · run_direct.py(9-2단계 실행)
                image_list.csv
                select_attack_set.py(3단계 세트 고르기) · attack_set.csv(공격 사진 세트)
 이미지생성/     attack_smolvlm.py(SmolVLM 제작 코드) · README.md(제작 방식, 1-1단계)
 A팀/  B팀/     code/ · adv/ · adv_direct/(9단계) · results/
+발표/          포스터.pdf(기말 발표 포스터) · 포스터.png(결과 요약의 미리보기)
 ```
 
 ## 9. Git
